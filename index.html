@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Learn Korean Alphabet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Progress Header -->
+        <header id="app-header" class="hidden">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="progress-text">0/14</span>
+            </div>
+            <button id="exit-btn" class="icon-btn" aria-label="Exit">✕</button>
+        </header>
+
+        <!-- Menu Screen -->
+        <section id="menu-screen" class="screen active">
+            <div class="hero">
+                <h1>Glossary<br><span class="highlight">Korean</span></h1>
+                <p>Master Hangul one swipe at a time.</p>
+            </div>
+
+            <div class="mode-selection">
+                <button class="mode-card" data-mode="consonants">
+                    <span class="mode-icon">ㄱ</span>
+                    <div class="mode-info">
+                        <h2>Consonants</h2>
+                        <p>14 Basic Letters</p>
+                    </div>
+                </button>
+
+                <button class="mode-card" data-mode="vowels">
+                    <span class="mode-icon">ㅏ</span>
+                    <div class="mode-info">
+                        <h2>Vowels</h2>
+                        <p>10 Basic Letters</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Learning Screen -->
+        <section id="learning-screen" class="screen hidden">
+            <div class="card-container" id="card-container">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <div class="controls">
+                <button id="prev-btn" class="control-btn secondary">Back</button>
+                <button id="next-btn" class="control-btn primary">Next</button>
+            </div>
+        </section>
+
+        <!-- Completion Screen -->
+        <section id="completion-screen" class="screen hidden">
+            <div class="completion-content">
+                <div class="crown-icon">👑</div>
+                <h2>Great Job!</h2>
+                <p>You've practiced all the letters in this set.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span id="stat-count">0</span>
+                        <span class="stat-label">Letters</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="action-btn">Back to Menu</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

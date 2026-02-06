@@ -221,6 +221,32 @@ body {
 .example {
     color: var(--text-secondary);
     font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.audio-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: none;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.audio-btn:active {
+    transform: scale(0.95);
+    background: #d1eaed;
+}
+
+.audio-btn:hover {
+    background: #d1eaed;
 }
 
 /* Card States */

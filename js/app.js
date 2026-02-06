@@ -127,7 +127,21 @@ class App {
             <div class="korean-char">${data.char}</div>
             <div class="romanization">${data.roman}</div>
             <div class="example">"like ${data.example}"</div>
+            <button class="audio-btn" aria-label="Listen">
+                <span class="audio-icon">🔊</span>
+            </button>
         `;
+
+        // Add Audio Click Handler
+        const audioBtn = div.querySelector('.audio-btn');
+        audioBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent duplicate events if we add card click later
+            this.speak(data.char);
+        });
+
+        // Prevent swipe on button
+        audioBtn.addEventListener('mousedown', (e) => e.stopPropagation());
+        audioBtn.addEventListener('touchstart', (e) => e.stopPropagation());
 
         if (isActive) {
             this.attachSwipeHandlers(div);
@@ -171,6 +185,57 @@ class App {
         this.elements.progressText.textContent = `${current}/${total}`;
     }
 
+    // --- AUDIO LOGIC ---
+    speak(text) {
+        if (!('speechSynthesis' in window)) {
+            alert('Sorry, your browser does not support text-to-speech.');
+            return;
+        }
+
+        // Cancel any ongoing speech
+        window.speechSynthesis.cancel();
+
+        const createUtterance = () => {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ko-KR';
+            utterance.rate = 0.6; // Slower for clarity
+
+            // Try to find a high-quality Korean voice
+            // Google voices often sound more natural than default OS voices
+            const voices = window.speechSynthesis.getVoices();
+            console.log('Available voices:', voices.map(v => v.name)); // For debug
+
+            const koreanVoices = voices.filter(voice => voice.lang.includes('ko') || voice.lang.includes('KR'));
+
+            // Prioritize Google, then others
+            const bestVoice = koreanVoices.find(v => v.name.includes('Google')) || koreanVoices[0];
+
+            if (bestVoice) {
+                utterance.voice = bestVoice;
+            }
+            return utterance;
+        };
+
+        // Play twice with a small pause
+        const u1 = createUtterance();
+        const u2 = createUtterance();
+
+        window.speechSynthesis.speak(u1);
+
+        // Add a silent pause? 
+        // SpeechSynthesis usually queues, but sometimes runs together.
+        // A hack for pause is to speak a space or period with a slow rate, or just rely on queue.
+        // Let's rely on queue but maybe add a slight delay in between if needed.
+        // Actually, just queuing u2 after u1 works fine in most browsers.
+
+        // To make it distinct, let's create a pause utterance
+        // const pause = new SpeechSynthesisUtterance(''); 
+        // pause.pause = 0.5; // Doesn't always work reliably across browsers
+
+        // Simple approach: just queue them. The natural gap between utterances is usually sufficient.
+        window.speechSynthesis.speak(u2);
+    }
+
     // --- SWIPE LOGIC ---
     attachSwipeHandlers(card) {
         let startX = 0;
@@ -178,6 +243,8 @@ class App {
         let isDragging = false;
 
         const onTouchStart = (e) => {
+            if (e.target.closest('.audio-btn')) return; // Ignore if on audio button
+
             startX = e.type === 'mousedown' ? e.clientX : e.touches[0].clientX;
             isDragging = true;
             card.style.transition = 'none'; // Remove transition for 1:1 movement
